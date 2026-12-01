@@ -10,6 +10,9 @@
 <main class="mx-auto max-w-3xl px-4 py-10">
     <article class="rounded-xl bg-white p-6 shadow">
         <h1 class="mb-4 text-3xl font-bold">{{ $program->nama }}</h1>
+        @if ($program->image)
+            <img src="{{ asset('storage/' . $program->image) }}" alt="Foto {{ $program->nama }}" class="mb-5 max-h-96 w-full rounded-lg object-cover">
+        @endif
         <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div><dt class="text-sm text-gray-500">Kategori</dt><dd>{{ $program->kategori }}</dd></div>
             <div><dt class="text-sm text-gray-500">Penanggung Jawab</dt><dd>{{ $program->penanggung_jawab }}</dd></div>

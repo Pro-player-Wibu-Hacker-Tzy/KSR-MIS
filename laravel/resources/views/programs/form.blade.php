@@ -14,7 +14,7 @@
             <ul class="list-disc pl-5">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
         </div>
     @endif
-    <form action="{{ $action }}" method="POST" class="grid grid-cols-1 gap-4 rounded-xl bg-white p-6 shadow sm:grid-cols-2">
+    <form action="{{ $action }}" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 gap-4 rounded-xl bg-white p-6 shadow sm:grid-cols-2">
         @csrf
         @if ($method !== 'POST') @method($method) @endif
         <label>Nama Program<input name="nama" value="{{ old('nama', $program->nama ?? '') }}" class="mt-1 w-full rounded border px-3 py-2" required></label>
@@ -31,6 +31,15 @@
         <label>Target Selesai<input type="date" name="target_selesai" value="{{ old('target_selesai', isset($program) ? $program->target_selesai->format('Y-m-d') : '') }}" class="mt-1 w-full rounded border px-3 py-2" required></label>
         <label>Progress (%)<input type="number" name="progress" min="0" max="100" value="{{ old('progress', $program->progress ?? 0) }}" class="mt-1 w-full rounded border px-3 py-2" required></label>
         <label class="sm:col-span-2">Deskripsi<textarea name="deskripsi" rows="4" class="mt-1 w-full rounded border px-3 py-2" required>{{ old('deskripsi', $program->deskripsi ?? '') }}</textarea></label>
+        <label class="sm:col-span-2">Foto Program
+            <input type="file" name="image" accept="image/*" class="mt-1 block w-full rounded border px-3 py-2" @required($program === null)>
+            @if ($program?->image)
+                <img src="{{ asset('storage/' . $program->image) }}" alt="Foto {{ $program->nama }}" class="mt-3 h-32 w-48 rounded-lg object-cover">
+                <span class="mt-1 block text-sm text-gray-500">Pilih foto baru jika ingin mengganti foto saat ini.</span>
+            @else
+                <span class="mt-1 block text-sm text-gray-500">Wajib diisi saat menambahkan program. Maksimal 2 MB.</span>
+            @endif
+        </label>
         <div class="sm:col-span-2">
             <button type="submit" class="rounded-lg bg-red-700 px-4 py-2 font-semibold text-white">Simpan</button>
             <a href="{{ route('programs.index') }}" class="ml-3 text-gray-600">Batal</a>

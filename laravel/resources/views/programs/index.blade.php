@@ -21,6 +21,7 @@
         <table class="min-w-full text-left text-sm">
             <thead class="bg-gray-50 text-xs uppercase text-gray-500">
                 <tr>
+                    <th class="px-4 py-3">Foto</th>
                     <th class="px-4 py-3">Nama</th>
                     <th class="px-4 py-3">Kategori</th>
                     <th class="px-4 py-3">Penanggung Jawab</th>
@@ -32,6 +33,13 @@
             <tbody class="divide-y">
                 @forelse ($programs as $program)
                     <tr>
+                        <td class="px-4 py-3">
+                            @if ($program->image)
+                                <img src="{{ asset('storage/' . $program->image) }}" alt="Foto {{ $program->nama }}" class="h-14 w-20 rounded object-cover">
+                            @else
+                                <span class="text-gray-400">-</span>
+                            @endif
+                        </td>
                         <td class="px-4 py-3 font-semibold">{{ $program->nama }}</td>
                         <td class="px-4 py-3">{{ $program->kategori }}</td>
                         <td class="px-4 py-3">{{ $program->penanggung_jawab }}</td>
@@ -48,7 +56,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">Belum ada program.</td></tr>
+                    <tr><td colspan="7" class="px-4 py-8 text-center text-gray-500">Belum ada program.</td></tr>
                 @endforelse
             </tbody>
         </table>

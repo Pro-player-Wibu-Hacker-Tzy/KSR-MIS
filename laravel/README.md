@@ -12,6 +12,10 @@ The API returns JSON validation errors with status `422`; protected endpoints re
 
 Sprint 08 (RESTful CRUD, validasi, dan route API) serta Sprint 09 (login JWT dan proteksi route) sudah diimplementasikan. Verifikasi terakhir: `php artisan test` lulus dengan 6 test dan 40 assertions. Untuk demo berikutnya, uji alur login dan request ber-token di Postman menggunakan akun demo di atas.
 
+## Upload foto Program
+
+Form tambah Program mewajibkan gambar hingga 2 MB; form edit dapat mengganti gambarnya secara opsional. File disimpan di `storage/app/public/programs`, sedangkan database hanya menyimpan relative path. Setelah checkout atau deploy, jalankan `php artisan storage:link` agar gambar dapat diakses melalui `public/storage`.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

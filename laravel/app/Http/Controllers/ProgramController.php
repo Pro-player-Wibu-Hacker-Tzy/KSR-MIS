@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Storage;
 
 class ProgramController extends Controller
 {
@@ -74,7 +75,12 @@ class ProgramController extends Controller
             return response()->json(['message' => 'Program tidak ditemukan.'], 404);
         }
 
+        $image = $program->image;
         $program->delete();
+
+        if ($image !== null) {
+            Storage::disk('public')->delete($image);
+        }
 
         return response()->json([
             'message' => 'Program berhasil dihapus.',

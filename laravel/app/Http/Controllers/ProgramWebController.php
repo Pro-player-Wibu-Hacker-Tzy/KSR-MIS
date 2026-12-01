@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use RuntimeException;
 
 class ProgramWebController extends Controller
 {
@@ -32,8 +34,10 @@ class ProgramWebController extends Controller
             'status' => ['required', 'in:Akan Datang,Berlangsung,Selesai'],
             'progress' => ['required', 'integer', 'min:0', 'max:100'],
             'deskripsi' => ['required', 'string'],
+            'image' => ['required', 'image', 'max:2048'],
         ]);
 
+        $validated['image'] = $this->storeImage($request);
         Program::create($validated);
 
         return redirect()
@@ -62,9 +66,21 @@ class ProgramWebController extends Controller
             'status' => ['required', 'in:Akan Datang,Berlangsung,Selesai'],
             'progress' => ['required', 'integer', 'min:0', 'max:100'],
             'deskripsi' => ['required', 'string'],
+            'image' => ['nullable', 'image', 'max:2048'],
         ]);
 
+        if ($request->hasFile('image')) {
+            $oldImage = $program->image;
+            $validated['image'] = $this->storeImage($request);
+        } else {
+            unset($validated['image']);
+        }
+
         $program->update($validated);
+
+        if (isset($oldImage) && $oldImage !== null) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()
             ->route('programs.index')
@@ -73,10 +89,26 @@ class ProgramWebController extends Controller
 
     public function destroy(Program $program): RedirectResponse
     {
+        $image = $program->image;
         $program->delete();
+
+        if ($image !== null) {
+            Storage::disk('public')->delete($image);
+        }
 
         return redirect()
             ->route('programs.index')
             ->with('success', 'Program berhasil dihapus.');
+    }
+
+    private function storeImage(Request $request): string
+    {
+        $path = $request->file('image')->store('programs', 'public');
+
+        if ($path === false) {
+            throw new RuntimeException('Gagal menyimpan gambar program.');
+        }
+
+        return $path;
     }
 }

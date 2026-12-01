@@ -15,6 +15,7 @@ class Program extends Model
         'status',
         'progress',
         'deskripsi',
+        'image',
     ];
 
     protected function casts(): array
